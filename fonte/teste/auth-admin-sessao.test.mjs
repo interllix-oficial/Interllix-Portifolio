@@ -1,0 +1,12 @@
+const mem = {};
+globalThis.localStorage = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };
+globalThis.window = globalThis; globalThis.window.location = { origin: 'http://demo.local', pathname: '/' };
+globalThis.window.fetch = async () => { throw new Error('x'); };
+const nucleo = await import('../src/demo/nucleo.js'); await import('../src/demo/usuarios-seed.js'); await import('../src/demo/auth-admin.js'); nucleo.instalar();
+const api = async (m, u, b, t) => { const r = await window.fetch(u, { method: m, headers: t ? { Authorization: 'Bearer ' + t } : {}, body: b ? JSON.stringify(b) : undefined }); let d = null; try { d = await r.json(); } catch {} return { status: r.status, d }; };
+const L = async (e) => (await api('POST', '/api/auth/login', { email: e, senha: 'Demo@1234' })).d;
+const pet = await L('pet@interllix.demo'), adm = await L('admin@interllix.demo');
+console.log((await api('GET', '/api/sessao', null, pet.token)).status);
+await api('DELETE', `/api/admin/usuarios/${pet.id}`, null, adm.token);
+const r = await api('GET', '/api/sessao', null, pet.token); console.log(r.status, r.d.erro);
+console.log((await api('POST', '/api/auth/login', { email: 'pet@interllix.demo', senha: 'Demo@1234' })).status);
