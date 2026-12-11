@@ -2,8 +2,7 @@
 
 Plataforma de gestão e cooperação para microempreendedores (projeto de TCC).
 Esta versão **não precisa de servidor nem de banco de dados**: o site é só HTML, CSS e JavaScript.
-O antigo backend (Spring Boot + MySQL) foi substituído por uma **API de demonstração que roda dentro do navegador**,
-com dados fictícios salvos no `localStorage`. Tudo o que a pessoa cadastra ou edita continua lá ao recarregar a página.
+Lembrando que são apenas dados **Ficticios**, tudo o que a pessoa cadastra ou edita continua lá ao recarregar a página.
 
 | Perfil | E-mail | Senha |
 |---|---|---|
